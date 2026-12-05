@@ -1,64 +1,697 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <title>DEEPBYTO — AI Systems &amp; Custom Software Engineering</title>
-    <meta
-      name="description"
-      content="DEEPBYTO designs, builds, and deploys practical AI systems, custom software, web platforms, mobile apps, and secure cloud infrastructure with 100% code ownership."
-    />
-    <meta name="robots" content="index, follow" />
-
-    <!-- OpenGraph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DEEPBYTO" />
-    <meta property="og:title" content="DEEPBYTO — AI Systems &amp; Custom Software Engineering" />
-    <meta
-      property="og:description"
-      content="Practical AI automation, custom software, web platforms, mobile apps, and cybersecurity engineered for measurable business growth."
-    />
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@deepbyto" />
-    <meta name="twitter:title" content="DEEPBYTO — AI Systems &amp; Custom Software Engineering" />
-    <meta
-      name="twitter:description"
-      content="Practical AI automation, custom software, web platforms, mobile apps, and cybersecurity engineered for measurable business growth."
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" href="./favicon.ico" sizes="any" />
-
-    <!-- Fonts: Outfit (Display), DM Sans (Body), JetBrains Mono (Tabular Specs) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Schema.org Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "DEEPBYTO",
-        "url": "https://deepbyto.github.io/",
-        "email": "deepbyto@gmail.com",
-        "description": "AI and software engineering company building intelligent automation, custom software, web platforms, mobile apps, cloud infrastructure, and cybersecurity solutions.",
-        "sameAs": [
-          "https://github.com/DEEPBYTO",
-          "https://x.com/deepbyto",
-          "https://youtube.com/@DEEPBYTO"
-        ]
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEEPBYTO — Practical AI &amp; Software Engineering for Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#0f172a',
+            }
+          }
+        }
       }
-    </script>
-  </head>
-  <body class="bg-white text-slate-900 antialiased selection:bg-blue-800 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    };
+  </script>
+  <style>
+    /* Tap-friendly baseline and crisp rendering */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tap-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Streamlined Mobile-First Sticky Header -->
+  <header class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 tap-target">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-sm font-extrabold tracking-tight text-white shadow-sm">
+          DB
+        </span>
+        <span class="text-lg font-extrabold tracking-tight text-slate-900">DEEPBYTO</span>
+      </a>
+
+      <!-- Desktop Navigation (4 clean links, no deep dropdown trees) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-blue-600 transition-colors">Services &amp; Pricing</a>
+        <a href="#business" class="hover:text-blue-600 transition-colors">For Business</a>
+        <a href="#work" class="hover:text-blue-600 transition-colors">Proven Solutions</a>
+        <a href="#about" class="hover:text-blue-600 transition-colors">Approach</a>
+      </nav>
+
+      <!-- Primary CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2">
+        <a href="#quote"
+           class="tap-target inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition">
+          Request a Quote
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                class="tap-target inline-flex items-center justify-center rounded-lg border border-slate-200 p-2.5 text-slate-700 hover:bg-slate-50 md:hidden">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#services" class="mobile-link tap-target flex items-center rounded-lg px-3 py-2 text-base font-medium text-slate-800 hover:bg-slate-50">Services &amp; Pricing</a>
+        <a href="#business" class="mobile-link tap-target flex items-center rounded-lg px-3 py-2 text-base font-medium text-slate-800 hover:bg-slate-50">DEEPBYTO for Business</a>
+        <a href="#work" class="mobile-link tap-target flex items-center rounded-lg px-3 py-2 text-base font-medium text-slate-800 hover:bg-slate-50">Proven Solutions</a>
+        <a href="#about" class="mobile-link tap-target flex items-center rounded-lg px-3 py-2 text-base font-medium text-slate-800 hover:bg-slate-50">Engineering Approach</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Above-the-Fold Hero (Fits cleanly on 375px-390px mobile viewports) -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-slate-50 via-white to-white pt-10 pb-14 sm:pt-16 sm:pb-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700">
+            <span class="h-2 w-2 rounded-full bg-blue-600"></span>
+            AI Engineering, Automation &amp; Custom Software
+          </div>
+
+          <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:leading-[1.12]">
+            Practical AI &amp; software systems built to grow your business.
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            We help startups, SMEs, and teams launch fast websites, custom AI agents, and automated workflows—with transparent pricing, 100% code ownership, and reliable support.
+          </p>
+
+          <!-- Primary & Secondary Conversion CTAs -->
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#quote"
+               class="tap-target inline-flex items-center justify-center rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-blue-700 transition">
+              Get a Free Project Scope
+            </a>
+            <a href="#services"
+               class="tap-target inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-800 hover:bg-slate-50 transition">
+              Explore Services &amp; Pricing
+            </a>
+          </div>
+
+          <!-- Trust Anchors -->
+          <div class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 sm:max-w-lg">
+            <div>
+              <p class="text-xl font-extrabold text-slate-900 sm:text-2xl">100%</p>
+              <p class="text-xs font-medium text-slate-500">IP &amp; Code Ownership</p>
+            </div>
+            <div>
+              <p class="text-xl font-extrabold text-slate-900 sm:text-2xl">6 Tracks</p>
+              <p class="text-xs font-medium text-slate-500">End-to-End Delivery</p>
+            </div>
+            <div>
+              <p class="text-xl font-extrabold text-slate-900 sm:text-2xl">&lt; 24 hrs</p>
+              <p class="text-xs font-medium text-slate-500">Inquiry Response</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Buyer Decision Card (Guides Starter vs. Business buyers immediately) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-lg shadow-slate-200/50 sm:p-8">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Quick Start Selector</p>
+            <h2 class="mt-1 text-xl font-bold text-slate-900">How can we help you today?</h2>
+            <p class="mt-1 text-sm text-slate-600">Select the engagement path that matches your goal.</p>
+
+            <div class="mt-5 space-y-3">
+              <a href="#services" onclick="setTrack('starter')"
+                 class="group block rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-blue-600 hover:bg-blue-50/40 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-900 group-hover:text-blue-700">1. Launch a Website, App, or AI Tool</span>
+                  <span class="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200">From Free / $5</span>
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                  Ideal for founders, creators, and small teams needing fast, fixed-scope delivery.
+                </p>
+              </a>
+
+              <a href="#business" onclick="setTrack('enterprise')"
+                 class="group block rounded-xl border border-slate-200 bg-slate-50/70 p-4 hover:border-blue-600 hover:bg-blue-50/40 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-900 group-hover:text-blue-700">2. Dedicated Business &amp; Automation Partner</span>
+                  <span class="rounded-md bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">SLA Support</span>
+                </div>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600">
+                  Custom internal platforms, enterprise AI agents, cloud ops, and long-term maintenance.
+                </p>
+              </a>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+              <span>Direct response from engineering</span>
+              <a href="mailto:deepbyto@gmail.com" class="font-semibold text-blue-600 hover:underline">deepbyto@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Transparent Scope Section -->
+  <section id="services" class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Services &amp; Clear Scope</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Full-stack solutions with transparent starting tiers
+          </h2>
+          <p class="mt-2 max-w-2xl text-base text-slate-600">
+            Every engagement includes clear deliverables, clean documentation, and zero vendor lock-in.
+          </p>
+        </div>
+
+        <!-- Track Filter Toggle -->
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 self-start">
+          <button type="button" id="btnAll" onclick="filterServices('all')"
+                  class="tap-target rounded-lg bg-white px-4 py-2 text-xs font-semibold text-slate-900 shadow-sm transition">
+            All Services (6)
+          </button>
+          <button type="button" id="btnStarter" onclick="filterServices('starter')"
+                  class="tap-target rounded-lg px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Quick Launch
+          </button>
+          <button type="button" id="btnScale" onclick="filterServices('scale')"
+                  class="tap-target rounded-lg px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Business &amp; Scale
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 Service Cards with Scope Clarity -->
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- 01 AI Services -->
+        <article data-category="scale" class="service-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">01 • AI Services</span>
+              <span class="text-sm font-bold text-slate-900">From $99</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">AI Chatbots, Agents &amp; Automation</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Automate customer support, lead qualification, and repetitive internal workflows with practical AI systems.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Custom knowledge-base AI assistant</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> CRM, email &amp; API workflow automation</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Support &amp; operations teams</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('AI Services (From $99)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-blue-600 hover:text-blue-600 transition">
+            Request AI Scope
+          </a>
+        </article>
+
+        <!-- 02 Web Services -->
+        <article data-category="starter" class="service-card flex flex-col justify-between rounded-2xl border-2 border-blue-600 bg-white p-6 shadow-md relative">
+          <span class="absolute -top-3 right-5 rounded-full bg-blue-600 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+            Most Popular Start
+          </span>
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">02 • Web Services</span>
+              <span class="text-sm font-bold text-blue-700">Free &amp; From $5</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">High-Performance Business Websites</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Fast, mobile-ready landing pages and company websites built to convert visitors into qualified inquiries.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Free starter tier for eligible launches</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Responsive UI, fast load &amp; contact forms</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Startups, local &amp; growing brands</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('Web Services (Free / From $5)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition">
+            Start Your Website
+          </a>
+        </article>
+
+        <!-- 03 Software Development -->
+        <article data-category="scale" class="service-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">03 • Custom Software</span>
+              <span class="text-sm font-bold text-slate-900">From $99</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Business &amp; Internal Platforms</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Tailored dashboards, inventory/management systems, and desktop or web tools engineered for daily reliability.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Custom portals, admin panels &amp; tools</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Clean architecture &amp; full source handover</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Replacing messy spreadsheets</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('Software Development (From $99)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-blue-600 hover:text-blue-600 transition">
+            Scope Custom Software
+          </a>
+        </article>
+
+        <!-- 04 Mobile App Development -->
+        <article data-category="scale" class="service-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">04 • Mobile Apps</span>
+              <span class="text-sm font-bold text-slate-900">From $199</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Android, iOS &amp; Cross-Platform</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Smooth, scalable mobile applications with intuitive UX, push notifications, and secure backend integration.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Cross-platform MVP or full production app</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> API integration &amp; store deployment help</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Customer-facing products &amp; field ops</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('Mobile App Development (From $199)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-blue-600 hover:text-blue-600 transition">
+            Plan Mobile App
+          </a>
+        </article>
+
+        <!-- 05 Cloud & Deployment -->
+        <article data-category="starter" class="service-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">05 • Cloud &amp; Ops</span>
+              <span class="text-sm font-bold text-slate-900">From $29</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Cloud Setup &amp; Production Launch</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Move from local code to secure, live production with SSL, custom domains, CI/CD, and server hardening.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Domain, DNS, SSL &amp; cloud hosting setup</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Automated backups &amp; environment config</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Stress-free production launches</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('Cloud & Deployment (From $29)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-blue-600 hover:text-blue-600 transition">
+            Book Cloud Setup
+          </a>
+        </article>
+
+        <!-- 06 Maintenance & Support -->
+        <article data-category="starter" class="service-card flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-blue-300 hover:shadow-md transition">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700">06 • Care &amp; SLA</span>
+              <span class="text-sm font-bold text-slate-900">From $19/mo</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">Maintenance &amp; Security Support</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Keep your websites, apps, and AI workflows fast, patched, monitored, and protected month after month.
+            </p>
+            <ul class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-xs text-slate-700">
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Uptime monitoring &amp; security updates</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Performance tuning &amp; priority fixes</li>
+              <li class="flex items-start gap-2"><span class="font-bold text-blue-600">✓</span> Best for: Peace of mind post-launch</li>
+            </ul>
+          </div>
+          <a href="#quote" onclick="preselectService('Maintenance & Support (From $19/mo)')"
+             class="tap-target mt-6 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-blue-600 hover:text-blue-600 transition">
+            Choose Support Plan
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEPBYTO for Business (Enterprise & SME Dedicated Track) -->
+  <section id="business" class="border-y border-slate-200 bg-slate-50 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:p-12">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="inline-block rounded-md bg-slate-900 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              DEEPBYTO for Business
+            </span>
+            <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              A long-term technology partner—not just a one-off vendor.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-slate-600">
+              Built for SMEs and enterprises that need dependable engineering capacity, predictable SLAs, and custom AI systems integrated directly into existing operations.
+            </p>
+
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm font-bold text-slate-900">Enterprise AI &amp; Custom Software</p>
+                <p class="mt-1 text-xs text-slate-600">Private AI workflows, internal copilots, and tailored business tools.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm font-bold text-slate-900">Process Automation &amp; Analytics</p>
+                <p class="mt-1 text-xs text-slate-600">Eliminate manual data entry and connect disconnected tools.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm font-bold text-slate-900">Dedicated SLA Support</p>
+                <p class="mt-1 text-xs text-slate-600">Guaranteed response windows, proactive monitoring, and updates.</p>
+              </div>
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-sm font-bold text-slate-900">100% Client Ownership</p>
+                <p class="mt-1 text-xs text-slate-600">Full repository access, documentation, and infrastructure control.</p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#quote" onclick="preselectService('DEEPBYTO for Business (SME / Enterprise Partner)')"
+                 class="tap-target inline-flex items-center justify-center rounded-lg bg-slate-900 px-6 py-3.5 text-sm font-semibold text-white hover:bg-slate-800 transition">
+                Schedule a Business Consultation
+              </a>
+              <a href="https://wa.me/?text=Hi%20DEEPBYTO%2C%20I%27d%20like%20to%20discuss%20a%20business%20project." target="_blank" rel="noopener"
+                 class="tap-target inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 transition">
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <!-- Engagement Process Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h3 class="text-base font-bold text-slate-900">How Business Engagements Work</h3>
+              <ol class="mt-5 space-y-5">
+                <li class="flex gap-3.5">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">1</span>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Discovery &amp; Fixed Proposal</p>
+                    <p class="mt-0.5 text-xs text-slate-600">We review your bottleneck and send a clear timeline, milestone plan, and transparent quote within 24 hours.</p>
+                  </div>
+                </li>
+                <li class="flex gap-3.5">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">2</span>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Weekly Working Demos</p>
+                    <p class="mt-0.5 text-xs text-slate-600">Track progress with live staging previews—never wait months in the dark.</p>
+                  </div>
+                </li>
+                <li class="flex gap-3.5">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">3</span>
+                  <div>
+                    <p class="text-sm font-bold text-slate-900">Production Handover &amp; SLA</p>
+                    <p class="mt-0.5 text-xs text-slate-600">Full code ownership transferred to your team, backed by optional ongoing support.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concrete Proof / Solution Blueprints (Replaces vague "coming soon" text) -->
+  <section id="work" class="py-16 sm:py-24 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Capabilities &amp; R&amp;D Builds</p>
+        <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Engineered solutions ready to deploy
+        </h2>
+        <p class="mt-2 text-base text-slate-600">
+          Examples of the production architectures and open-source developer tools we build.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+          <span class="inline-block rounded bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-800">AI &amp; Automation</span>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">24/7 Lead &amp; Support AI Agent</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            Trained on company docs and FAQs to answer customer questions instantly, qualify leads, and log tickets automatically.
+          </p>
+          <p class="mt-4 text-xs font-semibold text-slate-500">Outcome: Cuts repetitive response time by up to 70%</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+          <span class="inline-block rounded bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-800">Web &amp; Conversion</span>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">Fast SME Web &amp; Booking Portal</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            Mobile-first service website with instant quote capture, WhatsApp/email routing, and sub-second page loads.
+          </p>
+          <p class="mt-4 text-xs font-semibold text-slate-500">Outcome: Built &amp; deployed in days, starting at $5</p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-6">
+          <span class="inline-block rounded bg-indigo-100 px-2.5 py-1 text-xs font-bold text-indigo-800">Developer &amp; Open Source</span>
+          <h3 class="mt-3 text-lg font-bold text-slate-900">Internal Ops &amp; Prediction Tools</h3>
+          <p class="mt-2 text-sm text-slate-600">
+            Custom analytics dashboards, secure link/access utilities, and open-source developer tooling maintained on GitHub.
+          </p>
+          <a href="https://github.com/deepbyto" target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center text-xs font-bold text-blue-600 hover:underline">
+            Explore DEEPBYTO on GitHub →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Concise Engineering Approach (Replaces repetitive About/Vision/Mission walls of text) -->
+  <section id="about" class="border-t border-slate-200 bg-slate-50 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Why DEEPBYTO</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            Clean engineering. Transparent communication. Built to last.
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            We focus on practical software that solves measurable business problems—not bloated retainers or fragile demos.
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">Practical AI</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Real workflow automation and reliable models over hype.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">Open &amp; Honest</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Clear pricing upfront, open-source roots, and direct engineer access.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-5">
+            <p class="text-sm font-bold text-slate-900">Long-Term Scale</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Maintainable codebases designed to grow smoothly with your team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-Converting 4-Field Inquiry Form + Secondary Direct Channels -->
+  <section id="quote" class="border-t border-slate-200 bg-white py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Left Column: Direct Contact & Channels -->
+        <div class="lg:col-span-5">
+          <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Start a Conversation</p>
+          <h2 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Tell us what you want to build.
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Share a few quick details and we will reply within one business day with recommended scope, timeline, and pricing.
+          </p>
+
+          <div class="mt-8 space-y-3">
+            <a href="mailto:deepbyto@gmail.com"
+               class="tap-target flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:border-blue-600 transition">
+              <span>Email Direct: deepbyto@gmail.com</span>
+              <span class="text-blue-600">Send →</span>
+            </a>
+            <a href="https://wa.me/?text=Hi%20DEEPBYTO%2C%20I%20have%20a%20project%20inquiry." target="_blank" rel="noopener"
+               class="tap-target flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:border-blue-600 transition">
+              <span>WhatsApp Quick Chat</span>
+              <span class="text-blue-600">Message →</span>
+            </a>
+            <a href="https://github.com/deepbyto" target="_blank" rel="noopener"
+               class="tap-target flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm font-semibold text-slate-900 hover:border-blue-600 transition">
+              <span>GitHub &amp; Open-Source Tools</span>
+              <span class="text-blue-600">Visit →</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Focused 4-Field Lead Capture Form -->
+        <div class="lg:col-span-7">
+          <form id="inquiryForm" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm sm:p-8">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="block text-sm font-semibold text-slate-800">Your Name *</label>
+                <input type="text" id="name" name="name" required placeholder="Alex Rivera"
+                       class="tap-target mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-slate-800">Work Email *</label>
+                <input type="email" id="email" name="email" required placeholder="alex@company.com"
+                       class="tap-target mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20" />
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label for="serviceSelect" class="block text-sm font-semibold text-slate-800">Service / Track Needed *</label>
+              <select id="serviceSelect" name="service"
+                      class="tap-target mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                <option value="Web Services (Free / From $5)">Web Services (Free / From $5)</option>
+                <option value="AI Services (From $99)">AI Services — Chatbots, Agents &amp; Automation (From $99)</option>
+                <option value="Software Development (From $99)">Custom Software Development (From $99)</option>
+                <option value="Mobile App Development (From $199)">Mobile App Development (From $199)</option>
+                <option value="Cloud & Deployment (From $29)">Cloud &amp; Deployment (From $29)</option>
+                <option value="Maintenance & Support (From $19/mo)">Maintenance &amp; Support (From $19/mo)</option>
+                <option value="DEEPBYTO for Business (SME / Enterprise Partner)">DEEPBYTO for Business (Dedicated Partner / SLA)</option>
+              </select>
+            </div>
+
+            <div class="mt-5">
+              <label for="details" class="block text-sm font-semibold text-slate-800">Project Goal &amp; Timeline *</label>
+              <textarea id="details" name="details" rows="4" required
+                        placeholder="Briefly describe what you're building, key features needed, and your target launch date..."
+                        class="mt-1.5 w-full rounded-lg border border-slate-300 bg-white p-3.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="tap-target mt-6 w-full rounded-lg bg-blue-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 transition">
+              Send Project Inquiry
+            </button>
+
+            <p id="formFeedback" class="mt-3 hidden rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
+              Thank you! Opening your email client with your pre-filled project brief to <strong>deepbyto@gmail.com</strong>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Executive Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-extrabold text-white">DB</span>
+        <span class="text-base font-extrabold text-slate-900">DEEPBYTO</span>
+        <span class="text-xs text-slate-500">© 2026 All rights reserved.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-slate-600">
+        <a href="https://github.com/deepbyto" target="_blank" rel="noopener" class="hover:text-blue-600">GitHub</a>
+        <a href="https://x.com" target="_blank" rel="noopener" class="hover:text-blue-600">X</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" class="hover:text-blue-600">YouTube</a>
+        <a href="https://discord.com" target="_blank" rel="noopener" class="hover:text-blue-600">Discord</a>
+        <a href="mailto:deepbyto@gmail.com" class="hover:text-blue-600">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightweight Interactive Scripts -->
+  <script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Service category filter
+    function filterServices(category) {
+      const cards = document.querySelectorAll('.service-card');
+      const buttons = {
+        all: document.getElementById('btnAll'),
+        starter: document.getElementById('btnStarter'),
+        scale: document.getElementById('btnScale')
+      };
+
+      Object.entries(buttons).forEach(([key, btn]) => {
+        if (key === category) {
+          btn.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function setTrack(track) {
+      if (track === 'starter') filterServices('starter');
+      if (track === 'enterprise') {
+        preselectService('DEEPBYTO for Business (SME / Enterprise Partner)');
+      }
+    }
+
+    // Pre-fill quote dropdown when clicking a specific service CTA
+    function preselectService(serviceName) {
+      const select = document.getElementById('serviceSelect');
+      select.value = serviceName;
+    }
+
+    // Static GitHub Pages compatible inquiry handler (mailto fallback + instant feedback)
+    document.getElementById('inquiryForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const details = document.getElementById('details').value.trim();
+
+      const subject = encodeURIComponent(`Project Inquiry: ${service} — ${name}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nSelected Service: ${service}\n\nProject Details:\n${details}`
+      );
+
+      document.getElementById('formFeedback').classList.remove('hidden');
+      window.location.href = `mailto:deepbyto@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
 </html>
